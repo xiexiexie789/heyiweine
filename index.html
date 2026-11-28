@@ -850,8 +850,14 @@
   }
   document.getElementById('vPrev').addEventListener('click', () => step(-1));
   document.getElementById('vNext').addEventListener('click', () => step(1));
-  document.getElementById('viewerClose').addEventListener('click', () => viewer.classList.remove('open'));
-  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.classList.remove('open'); });
+  function closeViewer() {
+    try { vVideo.pause(); } catch (e) {}
+    vVideo.removeAttribute('src');
+    vVideo.load(); /* 释放已加载的媒体资源，停止后台占用 */
+    viewer.classList.remove('open');
+  }
+  document.getElementById('viewerClose').addEventListener('click', closeViewer);
+  viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
 
   /* ---- 微信二维码弹层 ---- */
   const qrModal = document.getElementById('qrModal');
@@ -868,7 +874,7 @@
       return;
     }
     if (viewer.classList.contains('open')) {
-      if (e.key === 'Escape') viewer.classList.remove('open');
+      if (e.key === 'Escape') closeViewer();
       if (e.key === 'ArrowLeft') step(-1);
       if (e.key === 'ArrowRight') step(1);
     } else if (modal.classList.contains('open')) {
