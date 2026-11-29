@@ -467,15 +467,16 @@
     transition: opacity .4s ease, visibility .4s;
   }
   .viewer.open { opacity: 1; visibility: visible; }
+  /* 比例定高用 padding-top 百分比：纯百分比、老浏览器也支持，不依赖 dvh/aspect-ratio */
   .viewer-stage {
-    width: min(1040px, 100%); aspect-ratio: 16/9;
+    width: min(1040px, 100%); height: 0; padding-top: 56.25%; /* 16:9 */
     border-radius: 18px; overflow: hidden; position: relative;
     border: 1px solid rgba(255,255,255,.12);
     box-shadow: 0 40px 90px rgba(0,0,0,.6);
   }
   .viewer-stage.portrait {
-    aspect-ratio: 9 / 16;
     width: min(506px, 100%); max-width: 100%;
+    padding-top: 177.78%; /* 9:16 */
   }
   .viewer-stage .vthumb { position: absolute; inset: 0; }
   .viewer-stage video.vvideo {
@@ -535,13 +536,10 @@
     .hero { gap: 30px; }
     nav { gap: 16px; }
     .modal-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    /* 手机播放：舞台宽度 100%，高度由宽高比自动算（纯百分比，不写死像素，兼容所有机型） */
-    .viewer { gap: 12px; padding: 50px 14px 16px; justify-content: center; }
+    /* 手机播放：宽度 100%，padding-top 百分比定高，横竖屏都按屏幕宽度自适应，兼容所有机型 */
+    .viewer { gap: 12px; padding: 46px 14px 14px; justify-content: center; }
     .viewer-stage,
-    .viewer-stage.portrait {
-      width: 100%; max-width: 100%;
-      height: auto;              /* 关键：不再用 dvh/calc，交给 aspect-ratio 按宽度算高 */
-    }
+    .viewer-stage.portrait { width: 100%; max-width: 100%; }
     .viewer-stage video.vvideo,
     .viewer-stage .vthumb { object-fit: contain; background-size: contain !important; }
     .viewer-meta { gap: 12px; }
