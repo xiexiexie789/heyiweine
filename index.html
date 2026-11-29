@@ -473,6 +473,11 @@
     border: 1px solid rgba(255,255,255,.12);
     box-shadow: 0 40px 90px rgba(0,0,0,.6);
   }
+  .viewer-stage.portrait {
+    aspect-ratio: 9 / 16;
+    height: min(calc(100dvh - 150px), 900px);
+    width: auto; max-width: 100%;
+  }
   .viewer-stage .vthumb { position: absolute; inset: 0; }
   .viewer-stage video.vvideo {
     position: absolute; inset: 0; width: 100%; height: 100%;
@@ -519,17 +524,26 @@
     .folder:nth-child(3) { grid-column: 1 / -1; max-width: 340px; width: 100%; margin: 0 auto; }
   }
   @media (max-width: 600px) {
-    .folders { grid-template-columns: 1fr; max-width: 360px; gap: clamp(40px, 10vw, 64px); margin-top: 90px; }
+    .folders { grid-template-columns: 1fr; max-width: 286px; gap: clamp(34px, 8vw, 50px); margin-top: 76px; }
     .folder { --fan: .42; }
     .folder:nth-child(3) { grid-column: auto; max-width: none; }
     /* 手机上夹子变小，前板内边距与按钮同步收紧 */
-    .front { padding: 12px 14px; }
-    .front .open-btn { width: 36px; height: 36px; border-radius: 12px; font-size: 16px; }
-    .front .meta h3 { font-size: 14px; }
-    .file .tag { padding: 8px 10px; font-size: 10px; }
+    .front { padding: 10px 12px; }
+    .front .open-btn { width: 30px; height: 30px; border-radius: 10px; font-size: 14px; }
+    .front .meta h3 { font-size: 12px; }
+    .front .meta p { font-size: 9px; }
+    .file .tag { padding: 7px 9px; font-size: 9px; }
     .hero { gap: 30px; }
     nav { gap: 16px; }
     .modal-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    /* 手机播放：竖向素材占满红线区域（高度优先、贴住上下信息栏） */
+    .viewer { gap: 16px; padding: 56px 18px 22px; justify-content: flex-start; }
+    .viewer-stage.portrait { height: calc(100dvh - 208px); max-height: none; aspect-ratio: auto; }
+    .viewer-stage.portrait video.vvideo,
+    .viewer-stage.portrait .vthumb { object-fit: contain; background-size: contain !important; }
+    .viewer-meta { gap: 12px; }
+    .viewer-meta b { font-size: 13px; }
+    .viewer-close { top: 16px; right: 20px; }
     .contacts a { padding: 6px 14px; letter-spacing: .15em; }
     .hint { letter-spacing: .3em; }
   }
@@ -803,10 +817,16 @@
   const vTitle = document.getElementById('vTitle');
   const vDur = document.getElementById('vDur');
   const vCount = document.getElementById('vCount');
+  const vStage = viewer.querySelector('.viewer-stage');
   let vIdx = 0;
 
+  /* 根据素材真实宽高切换舞台方向：竖屏 -> portrait（手机端占满高度） */
+  function setStageOrientation(w, h) {
+    if (w && h) vStage.classList.toggle('portrait', h > w);
+  }
   function openViewer(i) {
     vIdx = i;
+    vStage.classList.remove('portrait');
     renderViewer();
     viewer.classList.add('open');
   }
@@ -821,8 +841,21 @@
       vVideo.classList.add('on');
       vThumb.style.display = 'none';
       vPlay.style.display = 'none';
+      /* 读视频真实分辨率定方向 */
+      if (vVideo.readyState >= 1 && vVideo.videoWidth) {
+        setStageOrientation(vVideo.videoWidth, vVideo.videoHeight);
+      } else {
+        vVideo.addEventListener('loadedmetadata', function onMeta() {
+          setStageOrientation(vVideo.videoWidth, vVideo.videoHeight);
+          vVideo.removeEventListener('loadedmetadata', onMeta);
+        });
+      }
+      /* 若视频元数据未到，先用封面图片比例兜底 */
+      if (w.poster) { const pi = new Image(); pi.onload = () => setStageOrientation(pi.naturalWidth, pi.naturalHeight); pi.src = w.poster; }
     } else if (w.poster) {
       /* 纯图片条目：大图查看 */
+      vStage.classList.remove('portrait');
+      const pi = new Image(); pi.onload = () => setStageOrientation(pi.naturalWidth, pi.naturalHeight); pi.src = w.poster;
       vVideo.pause();
       vVideo.removeAttribute('src');
       vVideo.classList.remove('on');
