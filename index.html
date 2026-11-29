@@ -536,11 +536,16 @@
     .hero { gap: 30px; }
     nav { gap: 16px; }
     .modal-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    /* 手机播放：竖向素材占满红线区域（高度优先、贴住上下信息栏） */
-    .viewer { gap: 16px; padding: 56px 18px 22px; justify-content: flex-start; }
-    .viewer-stage.portrait { height: calc(100dvh - 208px); max-height: none; aspect-ratio: auto; }
-    .viewer-stage.portrait video.vvideo,
-    .viewer-stage.portrait .vthumb { object-fit: contain; background-size: contain !important; }
+    /* 手机播放：舞台统一全宽、垂直居中，横竖屏视频都 contain 居中不拉伸 */
+    .viewer { gap: 12px; padding: 54px 14px 18px; justify-content: center; }
+    .viewer-stage,
+    .viewer-stage.portrait {
+      width: 100%; max-width: 100%;
+      height: min(calc(100dvh - 210px), 74dvh);
+      aspect-ratio: auto;
+    }
+    .viewer-stage video.vvideo,
+    .viewer-stage .vthumb { object-fit: contain; background-size: contain !important; }
     .viewer-meta { gap: 12px; }
     .viewer-meta b { font-size: 13px; }
     .viewer-close { top: 16px; right: 20px; }
