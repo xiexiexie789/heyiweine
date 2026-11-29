@@ -475,8 +475,7 @@
   }
   .viewer-stage.portrait {
     aspect-ratio: 9 / 16;
-    height: min(calc(100dvh - 150px), 900px);
-    width: auto; max-width: 100%;
+    width: min(506px, 100%); max-width: 100%;
   }
   .viewer-stage .vthumb { position: absolute; inset: 0; }
   .viewer-stage video.vvideo {
@@ -536,13 +535,12 @@
     .hero { gap: 30px; }
     nav { gap: 16px; }
     .modal-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-    /* 手机播放：舞台统一全宽、垂直居中，横竖屏视频都 contain 居中不拉伸 */
-    .viewer { gap: 12px; padding: 54px 14px 18px; justify-content: center; }
+    /* 手机播放：舞台宽度 100%，高度由宽高比自动算（纯百分比，不写死像素，兼容所有机型） */
+    .viewer { gap: 12px; padding: 50px 14px 16px; justify-content: center; }
     .viewer-stage,
     .viewer-stage.portrait {
       width: 100%; max-width: 100%;
-      height: min(calc(100dvh - 210px), 74dvh);
-      aspect-ratio: auto;
+      height: auto;              /* 关键：不再用 dvh/calc，交给 aspect-ratio 按宽度算高 */
     }
     .viewer-stage video.vvideo,
     .viewer-stage .vthumb { object-fit: contain; background-size: contain !important; }
