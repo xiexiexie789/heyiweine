@@ -174,29 +174,25 @@
   .file:nth-child(11) { transform: translateY(0%)  rotate(1.9deg)  translateX(-3.6%);  z-index: 11; }
   .file:nth-child(12) { transform: translateY(-0.5%) rotate(2.2deg) translateX(-4.2%); z-index: 12; }
 
-  /* 悬停：整副牌从夹口向上抽出、层叠展开。
-     约束：全部卡片只向上抽（无一往下坠），横向位移收紧在夹宽 ±10% 内，
+  /* 悬停：只展开前 6 张卡片（其余保持收合叠在夹内，点击仍可见全部）。
+     约束：展开的卡片只向上抽（无一往下坠），横向位移收紧在夹宽 ±10% 内，
      最高一张不超过夹高 40%，展开整体紧贴夹子轮廓，不会大出一圈 */
   .folder { --fan: 1; }
-  .folder:hover .file {
+  .folder:hover .file:nth-child(-n+6) {
     transform:
       translateY(calc(var(--lift)   * var(--fan)))
       scale(var(--sc))
       rotate(calc(var(--rot) * var(--fan)))
       translateX(calc(var(--slide) * var(--fan)));
   }
-  .folder:hover .file:nth-child(1)  { --lift: -44%; --sc: .96;  --rot: -5.5deg; --slide: -9%;   transition-delay: .36s; }
-  .folder:hover .file:nth-child(2)  { --lift: -40%; --sc: .96;  --rot: -4.7deg; --slide: -7.5%; transition-delay: .33s; }
-  .folder:hover .file:nth-child(3)  { --lift: -36%; --sc: .965; --rot: -3.9deg; --slide: -6%;   transition-delay: .30s; }
-  .folder:hover .file:nth-child(4)  { --lift: -32%; --sc: .965; --rot: -3.1deg; --slide: -4.5%; transition-delay: .27s; }
-  .folder:hover .file:nth-child(5)  { --lift: -28%; --sc: .97;  --rot: -2.3deg; --slide: -3%;   transition-delay: .24s; }
-  .folder:hover .file:nth-child(6)  { --lift: -24%; --sc: .97;  --rot: -1.5deg; --slide: -1.5%; transition-delay: .21s; }
-  .folder:hover .file:nth-child(7)  { --lift: -20%; --sc: .975; --rot: -0.7deg; --slide: 0;     transition-delay: .18s; }
-  .folder:hover .file:nth-child(8)  { --lift: -16%; --sc: .975; --rot: 0.1deg;  --slide: 1.5%;  transition-delay: .15s; }
-  .folder:hover .file:nth-child(9)  { --lift: -12%; --sc: .98;  --rot: 0.9deg;  --slide: 3%;    transition-delay: .12s; }
-  .folder:hover .file:nth-child(10) { --lift: -8%;  --sc: .98;  --rot: 1.7deg;  --slide: 4.5%;  transition-delay: .09s; }
-  .folder:hover .file:nth-child(11) { --lift: -4%;  --sc: .985; --rot: 2.5deg;  --slide: 6%;    transition-delay: .06s; }
-  .folder:hover .file:nth-child(12) { --lift: 0%;   --sc: 1;    --rot: 3.3deg;  --slide: 7.5%;  transition-delay: .03s; }
+  .folder:hover .file:nth-child(1) { --lift: -44%; --sc: .96;  --rot: -5.5deg; --slide: -9%;   transition-delay: .36s; }
+  .folder:hover .file:nth-child(2) { --lift: -38%; --sc: .965; --rot: -4.4deg; --slide: -7.2%; transition-delay: .32s; }
+  .folder:hover .file:nth-child(3) { --lift: -32%; --sc: .97;  --rot: -3.3deg; --slide: -5.4%; transition-delay: .28s; }
+  .folder:hover .file:nth-child(4) { --lift: -26%; --sc: .975; --rot: -2.2deg; --slide: -3.6%; transition-delay: .24s; }
+  .folder:hover .file:nth-child(5) { --lift: -20%; --sc: .98;  --rot: -1.1deg; --slide: -1.8%; transition-delay: .20s; }
+  .folder:hover .file:nth-child(6) { --lift: -14%; --sc: .985; --rot: 0deg;    --slide: 0;     transition-delay: .16s; }
+  /* 第 7 张起悬停时保持收合态，不抽出（标签也不显示） */
+  .folder:hover .file:nth-child(n+7) .tag { opacity: 0; }
   /* 收回时整齐归位 */
   .file { transition-delay: 0s; }
 
@@ -592,10 +588,11 @@
             <div class="file" data-video="media/v1-08.mp4"><img class="thumb" src="media/p1-08.jpg" alt="科技区vlog封面"><div class="tag"><span>科技区vlog</span><em>02:28</em></div></div>
             <div class="file" data-video="media/v1-09.mp4"><img class="thumb" src="media/p1-09.jpg" alt="时尚短片封面"><div class="tag"><span>时尚短片</span><em>00:21</em></div></div>
             <div class="file" data-video="media/v1-10.mp4"><img class="thumb" src="media/p1-10.jpg" alt="时尚快剪封面"><div class="tag"><span>时尚快剪</span><em>00:29</em></div></div>
+            <div class="file" data-video="media/v1-11.mp4"><img class="thumb" src="media/p1-11.jpg" alt="医疗口播封面"><div class="tag"><span>医疗口播</span><em>00:31</em></div></div>
           </div>
           <div class="haze"></div>
           <div class="front">
-            <div class="meta"><h3>快剪 / 中长视频</h3><p>10 ITEMS</p></div>
+            <div class="meta"><h3>快剪 / 中长视频</h3><p>11 ITEMS</p></div>
             <div class="open-btn">+</div>
           </div>
         </div>
